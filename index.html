@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cardápio Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#7c3aed;
+      --radius:16px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Inter, sans-serif;
+      background:var(--bg);
+      color:#e6eef6;
+      padding:20px;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap{
+      width:100%;
+      max-width:600px;
+      background:rgba(255,255,255,0.05);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    }
+    .tabs{
+      display:flex;
+      gap:10px;
+      margin-bottom:20px;
+    }
+    .tab{
+      flex:1;
+      text-align:center;
+      padding:10px;
+      border-radius:10px;
+      background:rgba(255,255,255,0.05);
+      cursor:pointer;
+      font-weight:600;
+      color:var(--muted);
+    }
+    .tab.active{
+      background:var(--accent);
+      color:#fff;
+    }
+    .item{
+      display:flex;
+      justify-content:space-between;
+      padding:15px 10px;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+    .item:last-child{border-bottom:none}
+    .item-name{font-weight:600}
+    .price{
+      font-weight:800;
+      background:linear-gradient(90deg, rgba(124,58,237,0.16), rgba(6,182,212,0.06));
+      padding:6px 12px;
+      border-radius:20px;
+    }
+    @media(max-width:500px){
+      .item{flex-direction:column;gap:5px;text-align:left}
+      .price{align-self:flex-start}
+    }
+    footer{
+        height: 80px; /* Defina a altura desejada */
+        line-height: 80px; /* Defina o line-height igual à altura */
+        text-align: center; /* Para centralizar horizontalmente */
+    }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+    <h2 style="text-align:center;margin-bottom:20px">Point do café - In Tennis</h2>
+    <div class="tabs">
+      <div class="tab active" data-tab="lanches">Lanches</div>
+      <div class="tab" data-tab="bebidas">Bebidas</div>
+      <div class="tab" data-tab="sobremesa">Sobremesa</div>
+    </div>
+    <div id="contentArea"></div>
+</div>
+
+<footer>&copy;JhonathasQueiroz V1.0</footer>
+
+<script>
+    const MENU = {
+        lanches: [
+            {name:'Torta de frango',price:6.50},
+            {name:'Empada de frango',price:6.50},
+            {name:'Misto Quente',price:8.9},
+            {name:'Veggie Wrap',price:16.0},
+        ],
+        bebidas:[
+        {name:'Coca-Cola Lata 350ml',price:6.0},
+        {name:'Suco Natural (300ml)',price:7.5},
+        {name:'Café Expresso',price:4.0},
+    ],
+    sobremesa:[
+        {name:'Açaí 300 ml',price:15},
+        {name:'Açaí 500 ml',price:20},
+    ]
+}
+
+const tabs = document.querySelectorAll('.tab');
+const contentArea = document.getElementById('contentArea');
+let current = 'lanches';
+
+function formatBR(value){
+    return value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+}
+
+function renderTab(tab){
+    contentArea.innerHTML = '';
+    MENU[tab].forEach(item=>{
+        const el = document.createElement('div');
+        el.className = 'item';
+        el.innerHTML = `<div class="item-name">${item.name}</div>
+        <div class="price">${formatBR(item.price)}</div>`;
+        contentArea.appendChild(el);
+    });
+}
+
+tabs.forEach(tab=>{
+      tab.addEventListener('click',()=>{
+          document.querySelector('.tab.active').classList.remove('active');
+          tab.classList.add('active');
+          current = tab.dataset.tab;
+          renderTab(current);
+        });
+    });
+    
+    renderTab(current);
+    </script>
+</body>
+</html>
